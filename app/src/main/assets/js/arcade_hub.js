@@ -1,4 +1,4 @@
-// 300 Modern Games Browser & Unified Game Runner
+// 46 Distinct Full Games Browser & Unified Runner
 (function () {
   const HS_KEY = 'peakchaos_arcade_hs_v1';
 
@@ -39,12 +39,12 @@
         const matchQ = !this.query || g.title.toLowerCase().includes(this.query.toLowerCase()) || g.cat.toLowerCase().includes(this.query.toLowerCase());
         return matchCat && matchQ;
       });
-      this.cb.setHud('300 MODERN ARCADE', `${filtered.length} / ${games.length} Games`);
+      this.cb.setHud('46 FULL ARCADE GAMES', `${filtered.length} / ${games.length} Distinct Games`);
 
       this.overlay.innerHTML = `
         <div class="arcade-browser interactive">
           <div class="arcade-top">
-            <input id="arc-search" type="search" placeholder="Search ${games.length} games (30 genres)..." value="${this.query.replace(/"/g, '&quot;')}" />
+            <input id="arc-search" type="search" placeholder="Search ${games.length} unique full games..." value="${this.query.replace(/"/g, '&quot;')}" />
             <button id="arc-rand" class="pill-opt active" style="flex:0 0 auto;padding:8px 12px;">&#127922; Random</button>
           </div>
           <div class="cat-strip">
@@ -102,7 +102,7 @@
         setControls: (btns) => {
           bar.innerHTML = '';
           const libBtn = document.createElement('button');
-          libBtn.textContent = '☰ 300 Games';
+          libBtn.textContent = '☰ All Games';
           libBtn.onclick = () => this.showCatalog();
           bar.appendChild(libBtn);
           btns.forEach((b) => {
@@ -127,7 +127,7 @@
                 <small style="color:#94a3b8">Best: ${this.hs[game.id] || finalScore}</small>
               </p>
               <button id="ag-retry" class="primary-btn">Play Again</button>
-              <button id="ag-list" class="ghost-btn">All 300 Games</button>
+              <button id="ag-list" class="ghost-btn">All Games</button>
             </div>
           `;
           modal.querySelector('#ag-retry').onclick = () => { modal.remove(); this.launch(game); };
