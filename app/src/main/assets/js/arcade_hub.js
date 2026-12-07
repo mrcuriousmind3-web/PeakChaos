@@ -34,18 +34,17 @@
       this.curGame = null;
       const games = window.ARCADE_GAMES || [];
       const cats = ['All', ...Array.from(new Set(games.map((g) => g.cat)))];
-      this.cb.setHud('300 MODERN ARCADE', `${games.length} Games Ready`);
-
       const filtered = games.filter((g) => {
         const matchCat = this.activeCat === 'All' || g.cat === this.activeCat;
         const matchQ = !this.query || g.title.toLowerCase().includes(this.query.toLowerCase()) || g.cat.toLowerCase().includes(this.query.toLowerCase());
         return matchCat && matchQ;
       });
+      this.cb.setHud('300 MODERN ARCADE', `${filtered.length} / ${games.length} Games`);
 
       this.overlay.innerHTML = `
         <div class="arcade-browser interactive">
           <div class="arcade-top">
-            <input id="arc-search" type="search" placeholder="Search 300 modern games..." value="${this.query.replace(/"/g, '&quot;')}" />
+            <input id="arc-search" type="search" placeholder="Search ${games.length} games (30 genres)..." value="${this.query.replace(/"/g, '&quot;')}" />
             <button id="arc-rand" class="pill-opt active" style="flex:0 0 auto;padding:8px 12px;">&#127922; Random</button>
           </div>
           <div class="cat-strip">
@@ -56,7 +55,7 @@
               <button class="arc-card" data-gid="${g.id}" style="border-top:3px solid ${g.cfg.accent}">
                 <span class="arc-id">#${g.id} &bull; ${g.cat}</span>
                 <strong>${g.title}</strong>
-                <small>${this.hs[g.id] ? 'Best: ' + this.hs[g.id] : 'Tap to Play'}</small>
+                <small>${this.hs[g.id] ? 'Best: ' + this.hs[g.id] : (g.cfg.tag || 'Tap to Play')}</small>
               </button>
             `).join('')}
           </div>

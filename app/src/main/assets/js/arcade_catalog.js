@@ -1,236 +1,68 @@
-// 300 Modern Style Games Catalog (15 Engines x 20 Distinct Variants = 300 Playable Games)
+// 300 Modern Style Games Catalog (30 Distinct Engines x 10 Curated Variants = 300 Games)
 (function () {
-  const PALETTES = [
-    ['#22d3ee', '#0ea5e9'], ['#ec4899', '#f43f5e'], ['#f59e0b', '#f97316'],
-    ['#84cc16', '#10b981'], ['#a855f7', '#6366f1'], ['#38bdf8', '#818cf8'],
-  ];
+  const COLS = ['#22d3ee', '#ec4899', '#f59e0b', '#84cc16', '#a855f7', '#38bdf8'];
 
   const SPECS = [
-    {
-      engine: 'tetris', cat: 'Block Drop',
-      names: [
-        'Neon Stacker', 'Cyber Tetromino', 'Hyper Drop 99', 'Mirror Matrix', 'Gravity Surge',
-        'Blitz 60s Drop', 'Micro 7x14', 'Mega 12x22', 'Laser Line', 'Ghostless Pro',
-        'Plasma Bricks', 'Zero-G Poly', 'Reactor Core', 'Turbo Shift', 'Synth Fall',
-        'Frost Blocks', 'Inferno Well', 'Chrome Stack', 'Quantum Fit', 'Apex Tetrix'
-      ],
-      makeCfg: (i) => ({
-        cols: i === 6 ? 7 : i === 7 ? 12 : 10,
-        rows: i === 6 ? 14 : i === 7 ? 22 : 18,
-        speed: 0.72 - (i % 6) * 0.09,
-        mirror: i === 3,
-        blitz: i === 5 ? 60 : 0,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'merge2048', cat: 'Merge & 2048',
-      names: [
-        'Cyber 2048', 'Mega 5x5 Merge', 'Fibonacc-AI', 'Tri-Power 3x', 'Quantum Slide',
-        'Neon Tile Fusion', 'Blitz Merge', 'Obsidian Grid', 'Nova 4096', 'Pocket 3x3',
-        'Hyper Shift', 'Plasma Doubler', 'Zen Glass 2048', 'Turbo Combine', 'Prism Numbers',
-        'Matrix Fold', 'Solar Sum', 'Cobalt Tiles', 'Vortex 2048', 'Omega Merge'
-      ],
-      makeCfg: (i) => ({
-        size: i === 1 ? 5 : i === 9 ? 3 : 4,
-        mode: i === 2 ? 'fib' : i === 3 ? 'tri' : 'pow2',
-        target: i === 8 ? 4096 : 2048,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'snake', cat: 'Snake & Tron',
-      names: [
-        'Neon Viper', 'Tron Lightcycle', 'Portal Serpent', 'Turbo Cobra', 'Laser Python',
-        'Cyber Worm', 'Orbit Boa', 'Poison Fruit', 'Hyper Mamba', 'Grid Slither',
-        'Plasma Tail', 'Ghost Adder', 'Pixel Hydra', 'Synth Anaconda', 'Volt Fang',
-        'Warp Sidewinder', 'Infinity Ouroboros', 'Crystal Asp', 'Pulse Racer', 'Apex Viper'
-      ],
-      makeCfg: (i) => ({
-        wrap: i % 2 === 0,
-        speed: 0.14 - (i % 5) * 0.018,
-        poison: i === 7 || i === 13,
-        trailMode: i === 1,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'breaker', cat: 'Brick Breaker',
-      names: [
-        'Synth Arkanoid', 'Neon Shatter', 'Laser Paddle', 'Multi-Orb Chaos', 'Hyper Bounce',
-        'Cyber Breakout', 'Crystal Wall', 'Turbo Deflector', 'Prism Smash', 'Micro Ball',
-        'Boss Shield', 'Gravity Bricks', 'Volt Ricochet', 'Starlight Break', 'Pulse Striker',
-        'Chrome Blocks', 'Vortex Paddle', 'Solar Smasher', 'Omega Break', 'Apex Arkanoid'
-      ],
-      makeCfg: (i) => ({
-        ballSpeed: 280 + (i % 6) * 35,
-        paddleW: i === 9 ? 64 : 96 - (i % 4) * 8,
-        rows: 4 + (i % 4),
-        multi: i === 3 || i === 14,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'shooter', cat: 'Space Shooter',
-      names: [
-        'Galaxy Swarm', 'Bullet Storm X', 'Nova Interceptor', 'Cyber Wing', 'Asteroid Blitz',
-        'Laser Horizon', 'Orbital Striker', 'Void Hunter', 'Hyper Squadron', 'Plasma Falcon',
-        'Vortex Defender', 'Boss Core Rush', 'Twin Cannon', 'Starlight Fury', 'Quantum Raid',
-        'Drone Siege', 'Nebula Assault', 'Photon Ace', 'Warp Blaster', 'Apex Galaxia'
-      ],
-      makeCfg: (i) => ({
-        fireRate: 0.19 - (i % 4) * 0.025,
-        enemyRate: 0.9 - (i % 5) * 0.11,
-        spread: i === 12 || i === 3 ? 3 : 1,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'runner', cat: 'Neon Runner',
-      names: [
-        'Geometry Spike', 'Gravity Flip', 'Roof Dash', 'Cyber Sprinter', 'Laser Hurdles',
-        'Double-Jump Pro', 'Pulse Horizon', 'Neon Parkour', 'Moon Hop', 'Hyper Vault',
-        'Synth Strider', 'Volt Runner', 'Skyline Leap', 'Chrome Dash', 'Warp Hurdler',
-        'Prism Glide', 'Edge Jumper', 'Turbo Track', 'Velocity X', 'Apex Dash'
-      ],
-      makeCfg: (i) => ({
-        speed: 250 + (i % 6) * 32,
-        gravityFlip: i === 1 || i === 14,
-        doubleJump: i !== 0,
-        lowGrav: i === 8,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'match3', cat: 'Match-3 Gems',
-      names: [
-        'Crystal Cascade', 'Gem Swap Pro', 'Neon Jewels', 'Combo Blitz', 'Prism Match',
-        'Zen 4-Colors', 'Cyber Diamonds', 'Hexa Spark', 'Starlight Gems', 'Volt Pop',
-        'Aura Stones', 'Turbo Jewels', 'Candy Synth', 'Lumen Tiles', 'Orbit Gems',
-        'Frost Crystals', 'Solar Shards', 'Velvet Pop', 'Nova Swap', 'Apex Gems'
-      ],
-      makeCfg: (i) => ({
-        colors: i === 5 ? 4 : i % 3 === 0 ? 6 : 5,
-        size: i % 4 === 0 ? 7 : 6,
-        timed: i === 3 || i === 11 ? 60 : 0,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'mines', cat: 'Logic Mines',
-      names: [
-        'Cyber Sweep', 'Pro Mines 10x12', 'Micro 6x6', 'Danger Zone', 'Radar Logic',
-        'Safe Grid', 'Quantum Mines', 'Blitz Defusal', 'Zero-Mistake', 'Volt Field',
-        'Laser Grid', 'Deep Scan', 'Stealth Sweep', 'Chrome Mines', 'Hex Sector',
-        'Bomb Squad', 'Matrix Clear', 'Pulse Detector', 'Nova Sweep', 'Apex Mines'
-      ],
-      makeCfg: (i) => ({
-        cols: i === 2 ? 6 : i === 1 ? 10 : 8,
-        rows: i === 2 ? 6 : i === 1 ? 12 : 9,
-        mines: i === 2 ? 6 : i === 1 ? 22 : 10 + (i % 6),
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'flappy', cat: 'One-Tap Flight',
-      names: [
-        'Cyber Flap', 'Neon Sub', 'Rocket Thruster', 'Laser Gates', 'Tiny Drone',
-        'Hyper Wing', 'Moon Glider', 'Synth Bird', 'Plasma Jet', 'Cave Flyer',
-        'Volt Moth', 'Gravity Wing', 'Portal Flap', 'Star Hopper', 'Turbo Sparrow',
-        'Chrome Owl', 'Pulse Pilot', 'Warp Fin', 'Cloud Surfer', 'Apex Flap'
-      ],
-      makeCfg: (i) => ({
-        gravity: 780 + (i % 5) * 90,
-        gap: 152 - (i % 5) * 10,
-        speed: 170 + (i % 6) * 20,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'bubble', cat: 'Orb Shooter',
-      names: [
-        'Orb Pop Blitz', 'Ricochet Snipe', 'Neon Bubbles', 'Prism Pop', 'Cluster Blast',
-        'Cosmic Orbs', 'Laser Aim', 'Cyber Marble', 'Pulse Drop', 'Volt Pop',
-        'Star Bubbles', 'Chrome Spheres', 'Turbo Pop', 'Frost Orbs', 'Solar Pop',
-        'Aqua Burst', 'Plasma Pearls', 'Vortex Aim', 'Candy Orbs', 'Apex Bubbles'
-      ],
-      makeCfg: (i) => ({
-        colors: 4 + (i % 3),
-        cols: 8,
-        dropEvery: 6 - (i % 3),
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'stack', cat: 'Precision Timing',
-      names: [
-        'Neon Tower', 'Slice Lock', 'Orbit Catch', 'Laser Alignment', 'Skyscraper 100',
-        'Hyper Stack', 'Micro Slab', 'Synth Spire', 'Volt Drop', 'Chrome Floors',
-        'Pulse Lock', 'Cyber Monolith', 'Gravity Slab', 'Prism Tower', 'Solar Spire',
-        'Quantum Rise', 'Metro Stack', 'Warp Pillar', 'Crystal Rise', 'Apex Tower'
-      ],
-      makeCfg: (i) => ({
-        speed: 180 + (i % 7) * 28,
-        startW: i === 6 ? 110 : 150,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'slide15', cat: 'Slide & Path',
-      names: [
-        'Cyber 15-Slide', 'Mini 8-Puzzle', 'Mega 24-Slide', 'Neon Matrix', 'Number Shift',
-        'Quantum Order', 'Speed Slide', 'Holo Grid', 'Volt Shuffle', 'Chrome Tiles',
-        'Logic Fifteen', 'Prism Sequence', 'Pulse Order', 'Binary Shift', 'Zen Slide',
-        'Turbo Fifteen', 'Solar Grid', 'Vortex Tiles', 'Nova Order', 'Apex Slide'
-      ],
-      makeCfg: (i) => ({
-        size: i === 1 ? 3 : i === 2 ? 5 : 4,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'connect4', cat: 'Strategy Board',
-      names: [
-        'Neon Connect-4', 'Cyber Gravity 4', 'Pro 8x7 Drop', 'Mini 5x5 Four', 'AI Grand Drop',
-        'Laser Tokens', 'Pulse Discs', 'Chrome Four', 'Volt Duel', 'Matrix Connect',
-        'Quantum Row', 'Starlight 4', 'Turbo Discs', 'Cobalt Four', 'Prism Align',
-        'Orbit Connect', 'Solar Four', 'Vortex Line', 'Nova Strategy', 'Apex Connect'
-      ],
-      makeCfg: (i) => ({
-        cols: i === 2 ? 8 : i === 3 ? 5 : 7,
-        rows: i === 2 ? 7 : i === 3 ? 5 : 6,
-        aiSmart: i % 3 === 0 ? 2 : 1,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'golf', cat: 'Physics Golf',
-      names: [
-        'Neon Mini-Golf', 'Ricochet Putt', 'Cyber Trickshot', 'Laser Fairway', 'Zero-G Putt',
-        'Corner Bank', 'Volt Green', 'Chrome Hole', 'Prism Putt', 'Starlight Course',
-        'Hyper Bank', 'Pocket Putt', 'Orbit Shot', 'Warp Green', 'Solar Stroke',
-        'Tunnel Putt', 'Pulse Golf', 'Vortex Par', 'Nova Links', 'Apex Putt'
-      ],
-      makeCfg: (i) => ({
-        obstacles: 1 + (i % 4),
-        friction: i === 4 ? 0.992 : 0.982,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
-    {
-      engine: 'brain', cat: 'Brain & Reflex',
-      names: [
-        'Stroop Color Blitz', 'Math Sprint X', 'Simon Neon Pulse', 'Reflex Aim Tap', 'Whack-a-Bot',
-        'Speed Odd-One', 'Binary Flash', 'Memory Sequence', 'Quick Compare', 'Focus Grid',
-        'Laser Target', 'Reaction 100ms', 'Logic Count', 'Color Match Rush', 'Pattern Echo',
-        'Neuro Dash', 'Pulse Tapper', 'Volt Reflex', 'Mind Matrix', 'Apex Brain'
-      ],
-      makeCfg: (i) => ({
-        submode: ['stroop', 'math', 'simon', 'aim', 'whack'][i % 5],
-        speed: 1 + (i % 4) * 0.25,
-        accent: PALETTES[i % PALETTES.length][0],
-      }),
-    },
+    { engine: 'tetris', cat: 'Block Drop', names: ['Neon Stacker','Cyber Tetromino','Mirror Matrix','Blitz 60s Drop','Micro 7x14','Mega 12x22','Hyper Fall','Laser Well','Chrome Stack','Apex Tetrix'],
+      cfg: (i) => ({ cols: i===4?7:i===5?12:10, rows: i===4?14:i===5?22:18, speed: 0.68-(i%5)*0.09, mirror: i===2, blitz: i===3?60:0, tag: i===2?'Mirror':'Classic', accent: COLS[i%6] }) },
+    { engine: 'merge2048', cat: 'Merge & 2048', names: ['Cyber 2048','Mega 5x5 Merge','Fibonacc-AI','Tri-Power 3x','Pocket 3x3','Nova 4096','Zen Glass','Turbo Slide','Matrix Fold','Omega Merge'],
+      cfg: (i) => ({ size: i===1?5:i===4?3:4, mode: i===2?'fib':i===3?'tri':'pow2', tag: i===2?'Fibonacci':i===3?'Power-3':'2x Merge', accent: COLS[i%6] }) },
+    { engine: 'snake', cat: 'Snake & Tron', names: ['Neon Viper','Tron Lightcycle','Portal Serpent','Turbo Cobra','Poison Fruit','Grid Slither','Volt Fang','Warp Boa','Crystal Asp','Apex Viper'],
+      cfg: (i) => ({ wrap: i%2===0, speed: 0.14-(i%5)*0.017, poison: i===4||i===8, trailMode: i===1, tag: i===1?'Tron Trail':i%2===0?'Portal':'Walled', accent: COLS[i%6] }) },
+    { engine: 'breaker', cat: 'Brick Breaker', names: ['Synth Arkanoid','Multi-Orb Chaos','Micro Paddle','Hyper Bounce','Crystal Wall','Laser Deflector','Volt Ricochet','Chrome Bricks','Star Smash','Apex Arkanoid'],
+      cfg: (i) => ({ ballSpeed: 280+(i%5)*40, paddleW: i===2?62:96-(i%4)*8, rows: 4+(i%4), multi: i===1||i===6, tag: i===1?'Multi-Ball':'Arcade', accent: COLS[i%6] }) },
+    { engine: 'shooter', cat: 'Space Shooter', names: ['Galaxy Swarm','Twin Spread','Nova Ace','Bullet Storm','Void Hunter','Plasma Falcon','Boss Raid','Drone Siege','Nebula Blitz','Apex Galaxia'],
+      cfg: (i) => ({ fireRate: 0.19-(i%4)*0.025, enemyRate: 0.85-(i%5)*0.11, spread: i===1||i===6?3:1, tag: i===1||i===6?'3-Way':'Rapid', accent: COLS[i%6] }) },
+    { engine: 'runner', cat: 'Neon Runner', names: ['Geometry Spike','Gravity Flip','Double-Jump Pro','Moon Hop','Laser Hurdles','Cyber Sprinter','Volt Runner','Skyline Leap','Warp Dash','Apex Dash'],
+      cfg: (i) => ({ speed: 250+(i%5)*35, gravityFlip: i===1||i===8, doubleJump: i!==0, lowGrav: i===3, tag: i===1?'Grav-Flip':i===3?'Low-G':'Dash', accent: COLS[i%6] }) },
+    { engine: 'match3', cat: 'Match-3 Gems', names: ['Crystal Cascade','Zen 4-Colors','Combo 60s Blitz','Prism Match','Cyber Diamonds','Volt Pop','Aura Stones','Candy Synth','Orbit Gems','Apex Gems'],
+      cfg: (i) => ({ colors: i===1?4:i%3===0?6:5, size: i%4===0?7:6, timed: i===2?60:0, tag: i===2?'60s Blitz':'Cascade', accent: COLS[i%6] }) },
+    { engine: 'mines', cat: 'Logic Mines', names: ['Cyber Sweep','Pro 10x12 Mines','Micro 6x6','Danger Zone','Radar Logic','Quantum Mines','Blitz Defusal','Stealth Sweep','Matrix Clear','Apex Mines'],
+      cfg: (i) => ({ cols: i===2?6:i===1?10:8, rows: i===2?6:i===1?12:9, mines: i===2?6:i===1?22:10+(i%6), tag: `${i===2?6:i===1?22:10+(i%6)} Bombs`, accent: COLS[i%6] }) },
+    { engine: 'flappy', cat: 'One-Tap Flight', names: ['Cyber Flap','Neon Sub','Rocket Jet','Laser Gates','Tiny Drone','Moon Glider','Volt Moth','Portal Wing','Turbo Sparrow','Apex Flap'],
+      cfg: (i) => ({ gravity: 760+(i%5)*95, gap: 150-(i%5)*10, speed: 170+(i%5)*22, tag: 'One-Tap', accent: COLS[i%6] }) },
+    { engine: 'bubble', cat: 'Orb Shooter', names: ['Orb Pop Blitz','Ricochet Snipe','Neon Bubbles','Prism Pop','Cosmic Orbs','Cyber Marble','Volt Pop','Frost Orbs','Aqua Burst','Apex Bubbles'],
+      cfg: (i) => ({ colors: 4+(i%3), tag: `${4+(i%3)} Colors`, accent: COLS[i%6] }) },
+    { engine: 'stack', cat: 'Tower Stack', names: ['Neon Tower','Slice Lock','Micro Slab','Hyper Stack','Synth Spire','Volt Drop','Chrome Floors','Quantum Rise','Warp Pillar','Apex Tower'],
+      cfg: (i) => ({ speed: 185+(i%6)*28, startW: i===2?105:150, tag: 'Timing', accent: COLS[i%6] }) },
+    { engine: 'slide15', cat: 'Slide Puzzles', names: ['Cyber 15-Slide','Mini 8-Puzzle','Mega 24-Slide','Neon Matrix','Number Shift','Quantum Order','Holo Grid','Chrome Tiles','Logic Fifteen','Apex Slide'],
+      cfg: (i) => ({ size: i===1?3:i===2?5:4, tag: `${i===1?3:i===2?5:4}x${i===1?3:i===2?5:4}`, accent: COLS[i%6] }) },
+    { engine: 'connect4', cat: 'Connect-4 AI', names: ['Neon Connect-4','Pro 8x7 Drop','Mini 5x5 Four','Laser Tokens','AI Grand Drop','Pulse Discs','Chrome Four','Volt Duel','Matrix Connect','Apex Connect'],
+      cfg: (i) => ({ cols: i===1?8:i===2?5:7, rows: i===1?7:i===2?5:6, tag: 'vs AI', accent: COLS[i%6] }) },
+    { engine: 'golf', cat: 'Physics Golf', names: ['Neon Mini-Golf','Ricochet Putt','Zero-G Putt','Laser Fairway','Corner Bank','Volt Green','Chrome Hole','Orbit Shot','Warp Green','Apex Putt'],
+      cfg: (i) => ({ obstacles: 1+(i%4), friction: i===2?0.992:0.982, tag: 'Physics', accent: COLS[i%6] }) },
+    { engine: 'brain', cat: 'Brain & Reflex', names: ['Stroop Color','Math Sprint X','Simon Pulse','Reflex Aim','Speed Stroop','Rapid Math','Memory Echo','Laser Target','Neuro Focus','Apex Brain'],
+      cfg: (i) => ({ submode: ['stroop','math','simon','aim'][i%4], tag: ['Stroop','Math','Simon','Aim'][i%4], accent: COLS[i%6] }) },
+    { engine: 'airhockey', cat: 'Air Hockey', names: ['Neon Air Hockey','Turbo Puck','Micro Goalie','Cyber Pong','Volt Striker','Laser Rink','Pro AI Rink','Hyper Puck','Chrome Hockey','Apex Hockey'],
+      cfg: (i) => ({ aiSpeed: 3.6+(i%5)*0.8, paddleW: i===2?64:88, tag: 'vs AI', accent: COLS[i%6] }) },
+    { engine: 'crossy', cat: 'Traffic Hop', names: ['Cyber Frogger','Rush Highway','Neon Crossy','Turbo Lanes','Night Traffic','Volt Hopper','Laser Street','Grid Crossing','Metro Dodge','Apex Hopper'],
+      cfg: (i) => ({ speedMul: 0.9+(i%5)*0.22, tag: 'Dodge', accent: COLS[i%6] }) },
+    { engine: 'asteroids', cat: 'Asteroids 360', names: ['Vector Asteroids','Deep Belt','Shard Storm','Orbit 360','Void Rocks','Laser Turret','Hyper Field','Meteor Rain','Quantum Belt','Apex Asteroids'],
+      cfg: (i) => ({ rockCount: 5+(i%5), tag: '360° Aim', accent: COLS[i%6] }) },
+    { engine: 'invaders', cat: 'Space Invaders', names: ['Cyber Invaders','Alien Armada','Retro Wave','Turbo March','Neon Fleet','Photon Defense','Laser Formation','Star Siege','Chrome Armada','Apex Invaders'],
+      cfg: (i) => ({ fleetSpeed: 42+(i%5)*14, tag: 'Formation', accent: COLS[i%6] }) },
+    { engine: 'slice', cat: 'Orb Slicer', names: ['Neon Slicer','Fruit Cyber','Bomb Dodge','Hyper Blade','Plasma Cut','Laser Katana','Turbo Arc','Prism Slice','Volt Ninja','Apex Slicer'],
+      cfg: (i) => ({ rate: 0.85-(i%5)*0.1, tag: 'Swipe', accent: COLS[i%6] }) },
+    { engine: 'knife', cat: 'Knife Spin', names: ['Knife Hit Neon','Turbo Spin','Dagger Core','Laser Wheel','Volt Blades','Chrome Target','Hyper Rim','Pulse Throw','Star Edge','Apex Knife'],
+      cfg: (i) => ({ spinSpeed: 1.8+(i%5)*0.45, tag: 'Precision', accent: COLS[i%6] }) },
+    { engine: 'piano', cat: 'Rhythm Tiles', names: ['Synth Tiles','Neon Beat','Hyper BPM','Laser Keys','Cyber Piano','Volt Rhythm','Pulse Drop','Turbo Keys','Chrome Notes','Apex Beat'],
+      cfg: (i) => ({ fallSpeed: 260+(i%5)*40, noteRate: 0.52-(i%5)*0.06, tag: '4-Lane', accent: COLS[i%6] }) },
+    { engine: 'colorswitch', cat: 'Color Switch', names: ['Color Switch Orbit','Prism Ring','Neon Bounce','Hyper Wheel','Volt Switch','Chrome Ring','Laser Wheel','Pulse Orbit','Star Ring','Apex Switch'],
+      cfg: (i) => ({ ringSpeed: 1.9+(i%5)*0.4, tag: 'One-Tap', accent: COLS[i%6] }) },
+    { engine: 'lightsout', cat: 'Lights Out', names: ['Lights Out 4x4','Micro 3x3','Mega 5x5','Neon Grid','Matrix Toggle','Volt Switch','Quantum Lamps','Chrome Logic','Pulse Matrix','Apex Lights'],
+      cfg: (i) => ({ size: i===1?3:i===2?5:4, tag: `${i===1?3:i===2?5:4}x${i===1?3:i===2?5:4}`, accent: COLS[i%6] }) },
+    { engine: 'memory', cat: 'Memory Pairs', names: ['Cyber Pairs','Symbol Match','Neon Deck','Holo Flip','Volt Cards','Star Memory','Chrome Pairs','Prism Match','Pulse Deck','Apex Memory'],
+      cfg: (i) => ({ tag: '4x4 Flip', accent: COLS[i%6] }) },
+    { engine: 'othello', cat: 'Reversi AI', names: ['Neon Othello','Cyber Reversi','Corner Blitz','Matrix Flip','Volt Discs','Chrome Board','Pulse Reversi','Star Othello','Quantum Flip','Apex Reversi'],
+      cfg: (i) => ({ tag: '6x6 AI', accent: COLS[i%6] }) },
+    { engine: 'plinko', cat: 'Plinko Drop', names: ['Neon Plinko','Cyber Pegs','Gold Drop','Volt Pyramid','Turbo Balls','Chrome Plinko','Prism Pins','Pulse Drop','Star Jackpot','Apex Plinko'],
+      cfg: (i) => ({ tag: '10 Balls', accent: COLS[i%6] }) },
+    { engine: 'sokoban', cat: 'Crate Push', names: ['Cyber Sokoban','Crate Mover','Warehouse X','Volt Cargo','Neon Dock','Chrome Boxes','Prism Push','Pulse Vault','Star Cargo','Apex Sokoban'],
+      cfg: (i) => ({ tag: 'Puzzle', accent: COLS[i%6] }) },
+    { engine: 'blackjack', cat: 'Card 21', names: ['Neon Blackjack','Cyber 21','Vegas Synth','Volt Dealer','Chrome Deck','Prism 21','Pulse Casino','Star Cards','Royal 21','Apex 21'],
+      cfg: (i) => ({ tag: 'Cards', accent: COLS[i%6] }) },
+    { engine: 'whack', cat: 'Whack-a-Bot', names: ['Whack-a-Bot','Cyber Mole','Bomb Dodger','Hyper Grid','Volt Bots','Chrome Tap','Laser Mole','Pulse Reflex','Star Whack','Apex Whack'],
+      cfg: (i) => ({ speed: 0.85-(i%5)*0.09, tag: '3x3 Grid', accent: COLS[i%6] }) },
   ];
 
   const games = [];
@@ -242,10 +74,10 @@
         title: name,
         cat: sp.cat,
         engine: sp.engine,
-        cfg: sp.makeCfg(idx),
+        cfg: sp.cfg(idx),
       });
     });
   }
 
-  window.ARCADE_GAMES = games; // Exactly 300 games!
+  window.ARCADE_GAMES = games; // 30 distinct engines x 10 variants = 300 games
 })();
