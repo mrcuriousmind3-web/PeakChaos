@@ -25,9 +25,9 @@
     <main id="hub-screen">
       <canvas id="hub-bg-canvas"></canvas>
       <div class="hub-content">
-        <div class="brand-badge">51 FULL GAMES &bull; OFFLINE STAND ACTION &bull; &lt;3 MB APK</div>
+        <div class="brand-badge">57 FULL GAMES &bull; 2–4P PARTY &bull; OFFLINE STAND ACTION</div>
         <h1 class="brand-title">PEAK<span>CHAOS</span></h1>
-        <p class="brand-sub">The Cauldron Climb, Bus-Water-Screw Mashup, 2–4P Party, Online Chess, Bizarre Heritage Stand Fighter &amp; 46 Arcade Games.</p>
+        <p class="brand-sub">12 Modern 2–4P Party Games, Bizarre Heritage Stand Action, The Cauldron Climb, Bus-Water-Screw Mashup, Online Chess &amp; 46 Arcade Vault Games.</p>
 
         <div class="stats-strip">
           <div class="stat-pill">
@@ -45,6 +45,18 @@
         </div>
 
         <div class="mode-cards">
+          <button class="mode-card party" data-mode="party">
+            <div class="card-tag">12 GAMES &bull; 2P / 3P / 4P + CUP TOURNAMENT</div>
+            <div class="card-row">
+              <div class="card-icon">&#127918;</div>
+              <div class="card-info">
+                <h2>2, 3 &amp; 4 Player Party Arena</h2>
+                <p>Sumo Pot, Tank Battle, Color Steal, Crown Chase, Meteor Dodge, Soccer, Climb Sprint, Bus Dash, Water Blitz &amp; more!</p>
+              </div>
+              <div class="card-arrow">&#9654;</div>
+            </div>
+          </button>
+
           <button class="mode-card featured" data-mode="climb">
             <div class="card-tag">MAIN GAME &bull; GETTING OVER IT ALTERNATIVE</div>
             <div class="card-row">
@@ -69,25 +81,13 @@
             </div>
           </button>
 
-          <button class="mode-card party" data-mode="party">
-            <div class="card-tag">2P / 3P / 4P SAME-SCREEN + BOTS</div>
-            <div class="card-row">
-              <div class="card-icon">&#127918;</div>
-              <div class="card-info">
-                <h2>Multi-Player Chaos Arena</h2>
-                <p>6 rapid-fire games for 2, 3, or 4 players: Climb Sprint, Bus Dash, Water Blitz, Screw Panic, Sumo Pot &amp; Quickdraw.</p>
-              </div>
-              <div class="card-arrow">&#9654;</div>
-            </div>
-          </button>
-
-          <button class="mode-card" data-mode="jojo" style="border-color:rgba(168,85,247,0.55);background:linear-gradient(145deg,rgba(168,85,247,0.22),rgba(15,23,42,0.94));">
+          <button class="mode-card" data-mode="jojo" style="border-color:rgba(168,85,247,0.55);background:linear-gradient(155deg,rgba(168,85,247,0.22),rgba(15,23,42,0.95));">
             <div class="card-tag" style="color:#f59e0b;">PS1 STAND ACTION &bull; OFFLINE &bull; SUPER STORY &amp; ARCADE ONLY</div>
             <div class="card-row">
               <div class="card-icon">&#9889;</div>
               <div class="card-info">
                 <h2>Bizarre Heritage: Stand Action</h2>
-                <p>Summon your Stand, break Guard Gauges, and trigger Time Stop Supers across Super Story (8 Chapters) &amp; Arcade Mode.</p>
+                <p>Articulated Stand fighters, Stand ON/OFF, Guard Crash &amp; Time Stop Super Cut-Ins across Super Story &amp; Arcade Mode.</p>
               </div>
               <div class="card-arrow">&#9654;</div>
             </div>
@@ -145,6 +145,13 @@
         </div>
         <div class="setting-row">
           <div>
+            <strong>Arcade Synth Music</strong>
+            <small>Background chiptune beat loop</small>
+          </div>
+          <input type="checkbox" id="opt-bgm" />
+        </div>
+        <div class="setting-row">
+          <div>
             <strong>Haptic Vibration</strong>
             <small>Android vibration on impacts &amp; pops</small>
           </div>
@@ -185,9 +192,9 @@
           <button class="close-modal" data-close="modal-guide">&times;</button>
         </div>
         <div class="guide-list">
-          <p><strong>&#9935; The Cauldron Climb:</strong> Touch and drag anywhere to swing your hammer, hook ledges, and climb to 120m.</p>
-          <p><strong>&#128652; Bus + Water + Screw Mashup:</strong> Unscrew plates to drop them, pour 4-layer pure color water tubes, and drive matching buses.</p>
-          <p><strong>&#127918; 2–4 Player Party:</strong> Play 2, 3, or 4 humans simultaneously in split touch zones (or toggle AI Bots).</p>
+          <p><strong>&#127918; 2–4 Player Party:</strong> Play 12 modern multiplayer games or a 4-Game Cup Tournament on one screen (with AI Bots for empty seats).</p>
+          <p><strong>&#9935; The Cauldron Climb:</strong> Drag anywhere to swing your hammer, hook ledges, and climb to 120m.</p>
+          <p><strong>&#128652; Bus + Water + Screw Mashup:</strong> Unscrew plates, pour 4-layer pure color water tubes, and drive matching buses.</p>
           <p><strong>&#9889; Bizarre Heritage (Stand Action):</strong> Offline PS1-style fighting with Super Story &amp; Arcade Mode only. Use D-Pad + L / H / STAND / SUPER!</p>
           <p><strong>&#9819; Online Chess:</strong> Create or join a room code, tap Quick Match, or play vs AI / local 2P.</p>
           <p><strong>&#128377; Full Arcade Vault:</strong> 46 completely distinct standalone games with zero cloned modes.</p>
@@ -197,6 +204,7 @@
   </div>
 
   <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
   <script src="js/climb.js"></script>
   <script src="js/mashup.js"></script>
   <script src="js/party.js"></script>
