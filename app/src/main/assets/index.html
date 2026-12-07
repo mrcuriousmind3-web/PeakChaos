@@ -8,7 +8,6 @@
 </head>
 <body>
   <div id="app">
-    <!-- Top Floating HUD (shown in-game) -->
     <header id="game-hud" class="hidden">
       <button id="btn-back-hub" class="hud-btn" aria-label="Menu">
         <span>&#9776;</span>
@@ -23,13 +22,12 @@
       </div>
     </header>
 
-    <!-- Main Hub Screen -->
     <main id="hub-screen">
       <canvas id="hub-bg-canvas"></canvas>
       <div class="hub-content">
-        <div class="brand-badge">CAULDRON &bull; BUS &bull; WATER &bull; SCREW</div>
+        <div class="brand-badge">CLIMB &bull; 3-IN-1 MASHUP &bull; CHESS &bull; 300 ARCADE</div>
         <h1 class="brand-title">PEAK<span>CHAOS</span></h1>
-        <p class="brand-sub">Swing your hammer up the mountain, untangle the 3-in-1 Bus-Water-Screw machine, or battle 2–4 friends on one screen.</p>
+        <p class="brand-sub">The Cauldron Climb, Bus-Water-Screw Mashup, 2–4P Party Arena, Live Online Chess, and 300 Modern Arcade Games.</p>
 
         <div class="stats-strip">
           <div class="stat-pill">
@@ -82,6 +80,30 @@
               <div class="card-arrow">&#9654;</div>
             </div>
           </button>
+
+          <button class="mode-card chess" data-mode="chess">
+            <div class="card-tag">LIVE ONLINE &bull; SMART AI &bull; 2P PASS &amp; PLAY</div>
+            <div class="card-row">
+              <div class="card-icon">&#9819;</div>
+              <div class="card-info">
+                <h2>Online Chess Arena</h2>
+                <p>Full-rules live online rooms &amp; quick matchmaking worldwide, plus Alpha-Beta AI and 2-player local mode.</p>
+              </div>
+              <div class="card-arrow">&#9654;</div>
+            </div>
+          </button>
+
+          <button class="mode-card arcade300" data-mode="arcade">
+            <div class="card-tag">300 PLAYABLE GAMES &bull; 15 MODERN ENGINES</div>
+            <div class="card-row">
+              <div class="card-icon">&#128377;</div>
+              <div class="card-info">
+                <h2>300 Modern Arcade Games</h2>
+                <p>Neon Block Drop, 2048, Tron Snake, Arkanoid, Space Shooter, Geometry Dash, Match-3, Mines, Mini-Golf &amp; more.</p>
+              </div>
+              <div class="card-arrow">&#9654;</div>
+            </div>
+          </button>
         </div>
 
         <div class="hub-footer">
@@ -91,13 +113,11 @@
       </div>
     </main>
 
-    <!-- Active Game Viewport -->
     <section id="game-stage" class="hidden">
       <canvas id="main-canvas"></canvas>
       <div id="overlay-ui"></div>
     </section>
 
-    <!-- Settings Modal -->
     <div id="modal-settings" class="modal hidden">
       <div class="modal-card">
         <div class="modal-head">
@@ -146,7 +166,6 @@
       </div>
     </div>
 
-    <!-- How to Play Modal -->
     <div id="modal-guide" class="modal hidden">
       <div class="modal-card">
         <div class="modal-head">
@@ -154,9 +173,11 @@
           <button class="close-modal" data-close="modal-guide">&times;</button>
         </div>
         <div class="guide-list">
-          <p><strong>&#9935; The Cauldron Climb:</strong> Touch and drag anywhere on the screen to rotate and extend your sledgehammer. Hook ledges, push off buses and glass pipes, and reach 120m. Falling hurts, patience wins!</p>
-          <p><strong>&#128652; Bus + Water + Screw Mashup:</strong><br/>1. Tap exposed <em>Screws</em> to unscrew blocking planks.<br/>2. Tap a <em>Water Tube</em> then another tube with matching top color (or empty) to fill pure 4-layer tubes.<br/>3. Tap clear <em>Buses</em> to park them at the dock — matching pure water tubes launch them!</p>
-          <p><strong>&#127918; 2–4 Player Party Arena:</strong> Choose 2, 3, or 4 players (tap AI Bot to fill any empty seat). Everyone plays simultaneously in their own touch zone on one device!</p>
+          <p><strong>&#9935; The Cauldron Climb:</strong> Touch and drag anywhere to swing your hammer, hook ledges, and climb to 120m.</p>
+          <p><strong>&#128652; Bus + Water + Screw Mashup:</strong> Unscrew plates to drop them, pour 4-layer pure color water tubes, and drive matching buses.</p>
+          <p><strong>&#127918; 2–4 Player Party:</strong> Play 2, 3, or 4 humans simultaneously in split touch zones (or toggle AI Bots).</p>
+          <p><strong>&#9819; Online Chess:</strong> Create or join a room code, tap Quick Match, or play vs AI / local 2P.</p>
+          <p><strong>&#128377; 300 Modern Arcade:</strong> Browse all 300 titles by category, search, or hit Random!</p>
         </div>
       </div>
     </div>
@@ -166,6 +187,12 @@
   <script src="js/climb.js"></script>
   <script src="js/mashup.js"></script>
   <script src="js/party.js"></script>
+  <script src="js/chess.js"></script>
+  <script src="js/arcade_catalog.js"></script>
+  <script src="js/arcade_engines_1.js"></script>
+  <script src="js/arcade_engines_2.js"></script>
+  <script src="js/arcade_engines_3.js"></script>
+  <script src="js/arcade_hub.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

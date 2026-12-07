@@ -86,7 +86,9 @@
 
     if (mode === 'climb') activeGame = new window.ClimbGame(mainCanvas, overlayUi, callbacks);
     else if (mode === 'mashup') activeGame = new window.MashupGame(mainCanvas, overlayUi, callbacks);
-    else activeGame = new window.PartyGame(mainCanvas, overlayUi, callbacks);
+    else if (mode === 'party') activeGame = new window.PartyGame(mainCanvas, overlayUi, callbacks);
+    else if (mode === 'chess') activeGame = new window.ChessGame(mainCanvas, overlayUi, callbacks);
+    else activeGame = new window.ArcadeHubGame(mainCanvas, overlayUi, callbacks);
 
     activeGame.attachInput();
     window.SFX.tick();
@@ -102,7 +104,6 @@
     refreshHubStats();
   }
 
-  // Hub animated particles background
   const bgNodes = Array.from({ length: 28 }, () => ({
     x: Math.random(),
     y: Math.random(),
@@ -140,7 +141,6 @@
     requestAnimationFrame(loop);
   }
 
-  // Wire Hub & HUD Buttons
   document.querySelectorAll('.mode-card').forEach((btn) => {
     btn.onclick = () => openMode(btn.dataset.mode);
   });
@@ -162,7 +162,6 @@
     syncSoundUI();
   };
 
-  // Modals
   const bindModal = (openId, modalId) => {
     document.getElementById(openId).onclick = () => {
       document.getElementById(modalId).classList.remove('hidden');
@@ -174,7 +173,6 @@
     b.onclick = () => document.getElementById(b.dataset.close).classList.add('hidden');
   });
 
-  // Settings Controls
   const optSound = document.getElementById('opt-sound');
   const optHaptics = document.getElementById('opt-haptics');
   const optControl = document.getElementById('opt-control');
@@ -209,7 +207,6 @@
     document.getElementById('modal-settings').classList.add('hidden');
   };
 
-  // Native Android Back Button Bridge
   window.onAndroidBack = function () {
     const openModal = document.querySelector('.modal:not(.hidden)');
     if (openModal) {
