@@ -2,6 +2,7 @@ package com.mrpickle.peakchaos
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.graphics.Color
 import android.os.Build
@@ -24,10 +25,18 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewAssetLoader
+import com.unity3d.ads.IUnityAdsInitializationListener
+import com.unity3d.ads.IUnityAdsLoadListener
+import com.unity3d.ads.IUnityAdsShowListener
+import com.unity3d.ads.UnityAds
+import com.unity3d.ads.UnityAdsShowOptions
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private var adsReady = false
+    private val rewardedPlacement = "Rewarded_Android"
+    private val interstitialPlacement = "Interstitial_Android"
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,6 +44,7 @@ class MainActivity : AppCompatActivity() {
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         applyImmersiveFullscreen()
+        initUnityAdsIfConfigured()
 
         webView = WebView(this).apply {
             setBackgroundColor(Color.parseColor("#0B0F1A"))
@@ -92,11 +102,44 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    private fun initUnityAdsIfConfigured() {
+        val gameId = BuildConfig.UNITY_GAME_ID
+        if (gameId.isBlank()) return
+        UnityAds.initialize(
+            applicationContext,
+            gameId,
+            BuildConfig.UNITY_TEST_MODE,
+            object : IUnityAdsInitializationListener {
+                override fun onInitializationComplete() {
+                    adsReady = true
+                    preloadAd(rewardedPlacement)
+                    preloadAd(interstitialPlacement)
+                }
+
+                override fun onInitializationFailed(
+                    error: UnityAds.UnityAdsInitializationError?,
+                    message: String?
+                ) {
+                    adsReady = false
+                }
+            }
+        )
+    }
+
+    private fun preloadAd(placementId: String) {
+        UnityAds.load(placementId, object : IUnityAdsLoadListener {
+            override fun onUnityAdsAdLoaded(placementId: String?) {}
+            override fun onUnityAdsFailedToLoad(
+                placementId: String?,
+                error: UnityAds.UnityAdsLoadError?,
+                message: String?
+            ) {}
+        })
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) {
-            applyImmersiveFullscreen()
-        }
+        if (hasFocus) applyImmersiveFullscreen()
     }
 
     override fun onResume() {
@@ -144,7 +187,84 @@ class MainActivity : AppCompatActivity() {
                     @Suppress("DEPRECATION")
                     v?.vibrate(duration)
                 }
-            } catch (_: Exception) {
+            } catch (_: Exception) {}
+        }
+
+        @JavascriptInterface
+        fun shareText(title: String, text: String) {
+            runOnUiThread {
+                val intent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, title)
+                    putExtra(Intent.EXTRA_TEXT, text)
+                }
+                startActivity(Intent.createChooser(intent, title))
+            }
+        }
+
+        @JavascriptInterface
+        fun isAdsEnabled(): Boolean = adsReady && BuildConfig.UNITY_GAME_ID.isNotBlank()
+
+        @JavascriptInterface
+        fun showRewardedAd() {
+            if (!adsReady) return
+            runOnUiThread {
+                UnityAds.show(
+                    this@MainActivity,
+                    rewardedPlacement,
+                    UnityAdsShowOptions(),
+                    object : IUnityAdsShowListener {
+                        override fun onUnityAdsShowFailure(
+                            placementId: String?,
+                            error: UnityAds.UnityAdsShowError?,
+                            message: String?
+                        ) {
+                            preloadAd(rewardedPlacement)
+                        }
+
+                        override fun onUnityAdsShowStart(placementId: String?) {}
+                        override fun onUnityAdsShowClick(placementId: String?) {}
+                        override fun onUnityAdsShowComplete(
+                            placementId: String?,
+                            state: UnityAds.UnityAdsShowCompletionState?
+                        ) {
+                            preloadAd(rewardedPlacement)
+                            if (state == UnityAds.UnityAdsShowCompletionState.COMPLETED) {
+                                webView.evaluateJavascript("window.onAdReward && window.onAdReward()", null)
+                            }
+                        }
+                    }
+                )
+            }
+        }
+
+        @JavascriptInterface
+        fun showInterstitialAd() {
+            if (!adsReady) return
+            runOnUiThread {
+                UnityAds.show(
+                    this@MainActivity,
+                    interstitialPlacement,
+                    UnityAdsShowOptions(),
+                    object : IUnityAdsShowListener {
+                        override fun onUnityAdsShowFailure(
+                            placementId: String?,
+                            error: UnityAds.UnityAdsShowError?,
+                            message: String?
+                        ) {
+                            preloadAd(interstitialPlacement)
+                        }
+
+                        override fun onUnityAdsShowStart(placementId: String?) {}
+                        override fun onUnityAdsShowClick(placementId: String?) {}
+                        override fun onUnityAdsShowComplete(
+                            placementId: String?,
+                            state: UnityAds.UnityAdsShowCompletionState?
+                        ) {
+                            preloadAd(interstitialPlacement)
+                        }
+                    }
+                )
             }
         }
 
