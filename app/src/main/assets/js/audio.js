@@ -1,12 +1,12 @@
-// Procedural Web Audio SFX + Ambient Arcade BGM + Native Android Haptics
+// Procedural Web Audio SFX + Real Stereo WAV Background Music Player + Android Haptics
 (function () {
   let ctx = null;
-  let bgmTimer = null;
-  let stepIdx = 0;
+  let currentTrack = '';
+  let bgAudio = null;
 
   const Settings = {
     sound: true,
-    bgm: false,
+    bgm: true,
     haptics: true,
     control: 'stick',
     sensitivity: 12,
@@ -44,18 +44,32 @@
     osc.stop(now + dur);
   }
 
-  const BGM_NOTES = [220, 261.6, 329.6, 392, 329.6, 261.6, 293.7, 349.2];
-  function startBgmLoop() {
-    if (bgmTimer) clearInterval(bgmTimer);
-    if (!Settings.bgm || !Settings.sound) return;
-    bgmTimer = setInterval(() => {
-      if (!Settings.bgm || !Settings.sound) return;
-      const f = BGM_NOTES[stepIdx % BGM_NOTES.length];
-      tone(f, f * 0.99, 0.22, 'triangle', 0.025);
-      if (stepIdx % 4 === 0) tone(f * 0.5, f * 0.48, 0.26, 'sine', 0.035);
-      stepIdx++;
-    }, 280);
+  function playTrack(trackKey) {
+    if (!trackKey) trackKey = currentTrack || 'hub';
+    currentTrack = trackKey;
+    if (!Settings.bgm || !Settings.sound) {
+      if (bgAudio) { try { bgAudio.pause(); } catch {} }
+      return;
+    }
+    const src = `media/bgm_${trackKey}.wav`;
+    if (!bgAudio) {
+      bgAudio = new Audio();
+      bgAudio.loop = true;
+      bgAudio.volume = 0.36;
+    }
+    if (!bgAudio.src.endsWith(src)) {
+      bgAudio.src = src;
+    }
+    bgAudio.play().catch(() => {});
   }
+
+  // Unlock HTMLAudio on first user gesture
+  const unlock = () => {
+    ensureAudio();
+    if (Settings.bgm && Settings.sound) playTrack(currentTrack || 'hub');
+  };
+  window.addEventListener('touchstart', unlock, { passive: true, once: true });
+  window.addEventListener('mousedown', unlock, { passive: true, once: true });
 
   const SFX = {
     clank(intensity = 1) {
@@ -81,7 +95,8 @@
       });
     },
     fall() { tone(420, 110, 0.35, 'sawtooth', 0.08); },
-    syncBgm: startBgmLoop,
+    playTrack,
+    syncBgm: () => playTrack(currentTrack || 'hub'),
   };
 
   const Haptics = {
