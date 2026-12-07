@@ -1,7 +1,7 @@
-// App Controller: Hub, Routing, Persistent Stats, Settings, Animations & BGM Track Switching
+// App Controller: Hub, Routing, Persistent Stats, Native Share Loop, Ad Reward Hook & BGM Switching
 (function () {
   const SAVE_KEY = 'peakchaos_save_v1';
-  const defaultSave = { bestHeight: 0, mashupLevel: 1, partyWins: 0, settings: {} };
+  const defaultSave = { bestHeight: 0, mashupLevel: 1, partyWins: 0, bonusCoins: 0, settings: {} };
 
   function loadSave() {
     try {
@@ -15,6 +15,23 @@
 
   const save = loadSave();
   Object.assign(window.PeakSettings, save.settings || {});
+
+  window.PeakShare = function (title, text) {
+    const msg = `${text}\nDownload PeakChaos Free APK: https://github.com/mrcuriousmind3-web/PeakChaos/releases/latest/download/PeakChaos-signed.apk`;
+    if (window.PeakBridge && typeof window.PeakBridge.shareText === 'function') {
+      window.PeakBridge.shareText(title, msg);
+    } else if (navigator.share) {
+      navigator.share({ title, text: msg }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(msg).catch(() => {});
+    }
+  };
+
+  window.onAdReward = function () {
+    save.bonusCoins = (save.bonusCoins || 0) + 100;
+    writeSave(save);
+    window.SFX.victory();
+  };
 
   const hubScreen = document.getElementById('hub-screen');
   const gameStage = document.getElementById('game-stage');
@@ -109,6 +126,16 @@
   document.querySelectorAll('.mode-card').forEach((btn) => { btn.onclick = () => openMode(btn.dataset.mode); });
   document.getElementById('btn-back-hub').onclick = returnToHub;
   document.getElementById('btn-reset').onclick = () => { if (activeGame && activeGame.reset) activeGame.reset(); window.SFX.tick(); };
+
+  const shareBtn = document.getElementById('btn-share-app');
+  if (shareBtn) {
+    shareBtn.onclick = () => {
+      window.PeakShare(
+        'Challenge me in PeakChaos!',
+        `I climbed ${save.bestHeight.toFixed(1)}m and won ${save.partyWins} Party matches in PeakChaos (57 games + Online JJBA + Online Chess)!`
+      );
+    };
+  }
 
   const btnSound = document.getElementById('btn-sound');
   const syncSoundUI = () => {

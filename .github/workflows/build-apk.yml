@@ -49,6 +49,9 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Universal Release APK
+        env:
+          UNITY_GAME_ID: ${{ secrets.UNITY_GAME_ID }}
+          UNITY_TEST_MODE: ${{ secrets.UNITY_TEST_MODE }}
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Align and Sign APK (v1 + v2 + v3)
@@ -119,4 +122,4 @@ jobs:
           TAG="v1.0.${{ github.run_number }}"
           gh release create "$TAG" PeakChaos-signed.apk \
             --title "PeakChaos $TAG" \
-            --notes "PeakChaos v4.0.0 — Signed universal APK with high-res PNG portraits & stages, 4 stereo WAV soundtracks, UI animations, and Online JJBA Stand Versus."
+            --notes "PeakChaos v4.1.0 — Free Online JJBA + Chess, Native Share Invite Loop, Unity Ads SDK ready, 16 PNGs & 4 WAV Soundtracks."
