@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>PeakChaos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Floating HUD (shown in-game) -->
+    <header id="game-hud" class="hidden">
+      <button id="btn-back-hub" class="hud-btn" aria-label="Menu">
+        <span>&#9776;</span>
+      </button>
+      <div id="hud-center">
+        <span id="hud-title">PEAK CHAOS</span>
+        <span id="hud-sub">0.0m</span>
+      </div>
+      <div id="hud-actions">
+        <button id="btn-sound" class="hud-btn" aria-label="Toggle Sound">&#128266;</button>
+        <button id="btn-reset" class="hud-btn" aria-label="Restart">&#8635;</button>
+      </div>
+    </header>
+
+    <!-- Main Hub Screen -->
+    <main id="hub-screen">
+      <canvas id="hub-bg-canvas"></canvas>
+      <div class="hub-content">
+        <div class="brand-badge">CAULDRON &bull; BUS &bull; WATER &bull; SCREW</div>
+        <h1 class="brand-title">PEAK<span>CHAOS</span></h1>
+        <p class="brand-sub">Swing your hammer up the mountain, untangle the 3-in-1 Bus-Water-Screw machine, or battle 2–4 friends on one screen.</p>
+
+        <div class="stats-strip">
+          <div class="stat-pill">
+            <small>BEST CLIMB</small>
+            <strong id="stat-best-height">0m</strong>
+          </div>
+          <div class="stat-pill">
+            <small>MASHUP LVL</small>
+            <strong id="stat-mashup-lvl">1</strong>
+          </div>
+          <div class="stat-pill">
+            <small>PARTY WINS</small>
+            <strong id="stat-party-wins">0</strong>
+          </div>
+        </div>
+
+        <div class="mode-cards">
+          <button class="mode-card featured" data-mode="climb">
+            <div class="card-tag">MAIN GAME &bull; GETTING OVER IT ALTERNATIVE</div>
+            <div class="card-row">
+              <div class="card-icon">&#9935;</div>
+              <div class="card-info">
+                <h2>The Cauldron Climb</h2>
+                <p>Physics sledgehammer climbing across Scrapyard Buses, Screw Scaffolds &amp; Neon Tubes to the 120m Summit.</p>
+              </div>
+              <div class="card-arrow">&#9654;</div>
+            </div>
+          </button>
+
+          <button class="mode-card mashup" data-mode="mashup">
+            <div class="card-tag">3-IN-1 UNIFIED PUZZLE</div>
+            <div class="card-row">
+              <div class="card-icon">&#128652;</div>
+              <div class="card-info">
+                <h2>Bus + Water + Screw Mashup</h2>
+                <p>Unscrew plates to clear traffic, sort color water tubes to fuel buses, and dispatch the whole convoy.</p>
+              </div>
+              <div class="card-arrow">&#9654;</div>
+            </div>
+          </button>
+
+          <button class="mode-card party" data-mode="party">
+            <div class="card-tag">2P / 3P / 4P SAME-SCREEN + BOTS</div>
+            <div class="card-row">
+              <div class="card-icon">&#127918;</div>
+              <div class="card-info">
+                <h2>Multi-Player Chaos Arena</h2>
+                <p>6 rapid-fire games for 2, 3, or 4 players: Climb Sprint, Bus Dash, Water Blitz, Screw Panic, Sumo Pot &amp; Quickdraw.</p>
+              </div>
+              <div class="card-arrow">&#9654;</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="hub-footer">
+          <button id="btn-open-settings" class="ghost-btn">&#9881; Controls &amp; Settings</button>
+          <button id="btn-open-guide" class="ghost-btn">&#10067; How to Play</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Active Game Viewport -->
+    <section id="game-stage" class="hidden">
+      <canvas id="main-canvas"></canvas>
+      <div id="overlay-ui"></div>
+    </section>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Controls &amp; Settings</h3>
+          <button class="close-modal" data-close="modal-settings">&times;</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Sound Effects</strong>
+            <small>Procedural synth clanks, horns &amp; splashes</small>
+          </div>
+          <input type="checkbox" id="opt-sound" checked />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Haptic Vibration</strong>
+            <small>Android vibration on impacts &amp; pops</small>
+          </div>
+          <input type="checkbox" id="opt-haptics" checked />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Climb Control Style</strong>
+            <small>Virtual Stick (drag anywhere) or Direct Aim</small>
+          </div>
+          <select id="opt-control">
+            <option value="stick">Virtual Stick</option>
+            <option value="direct">Direct Toward Finger</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Hammer Sensitivity</strong>
+            <small>Response speed of swing</small>
+          </div>
+          <input type="range" id="opt-sens" min="6" max="20" value="12" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Chaos Mutators (Climb)</strong>
+            <small>Falling screws &amp; honking hazards</small>
+          </div>
+          <input type="checkbox" id="opt-chaos" />
+        </div>
+        <button id="btn-reset-save" class="danger-btn">Reset Saved Progress</button>
+      </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div id="modal-guide" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>How to Play PeakChaos</h3>
+          <button class="close-modal" data-close="modal-guide">&times;</button>
+        </div>
+        <div class="guide-list">
+          <p><strong>&#9935; The Cauldron Climb:</strong> Touch and drag anywhere on the screen to rotate and extend your sledgehammer. Hook ledges, push off buses and glass pipes, and reach 120m. Falling hurts, patience wins!</p>
+          <p><strong>&#128652; Bus + Water + Screw Mashup:</strong><br/>1. Tap exposed <em>Screws</em> to unscrew blocking planks.<br/>2. Tap a <em>Water Tube</em> then another tube with matching top color (or empty) to fill pure 4-layer tubes.<br/>3. Tap clear <em>Buses</em> to park them at the dock — matching pure water tubes launch them!</p>
+          <p><strong>&#127918; 2–4 Player Party Arena:</strong> Choose 2, 3, or 4 players (tap AI Bot to fill any empty seat). Everyone plays simultaneously in their own touch zone on one device!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/climb.js"></script>
+  <script src="js/mashup.js"></script>
+  <script src="js/party.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
