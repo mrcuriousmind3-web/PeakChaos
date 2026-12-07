@@ -155,6 +155,7 @@
   const syncSoundUI = () => {
     btnSound.innerHTML = window.PeakSettings.sound ? '&#128266;' : '&#128263;';
     document.getElementById('opt-sound').checked = window.PeakSettings.sound;
+    window.SFX.syncBgm();
   };
   btnSound.onclick = () => {
     window.PeakSettings.sound = !window.PeakSettings.sound;
@@ -175,11 +176,13 @@
   });
 
   const optSound = document.getElementById('opt-sound');
+  const optBgm = document.getElementById('opt-bgm');
   const optHaptics = document.getElementById('opt-haptics');
   const optControl = document.getElementById('opt-control');
   const optSens = document.getElementById('opt-sens');
   const optChaos = document.getElementById('opt-chaos');
 
+  optBgm.checked = !!window.PeakSettings.bgm;
   optHaptics.checked = window.PeakSettings.haptics;
   optControl.value = window.PeakSettings.control;
   optSens.value = window.PeakSettings.sensitivity;
@@ -187,6 +190,7 @@
 
   const saveOpts = () => {
     window.PeakSettings.sound = optSound.checked;
+    window.PeakSettings.bgm = optBgm.checked;
     window.PeakSettings.haptics = optHaptics.checked;
     window.PeakSettings.control = optControl.value;
     window.PeakSettings.sensitivity = Number(optSens.value);
@@ -195,7 +199,7 @@
     writeSave(save);
     syncSoundUI();
   };
-  [optSound, optHaptics, optControl, optSens, optChaos].forEach((el) => {
+  [optSound, optBgm, optHaptics, optControl, optSens, optChaos].forEach((el) => {
     el.onchange = saveOpts;
   });
 
