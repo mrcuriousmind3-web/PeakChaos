@@ -88,6 +88,7 @@
     else if (mode === 'mashup') activeGame = new window.MashupGame(mainCanvas, overlayUi, callbacks);
     else if (mode === 'party') activeGame = new window.PartyGame(mainCanvas, overlayUi, callbacks);
     else if (mode === 'chess') activeGame = new window.ChessGame(mainCanvas, overlayUi, callbacks);
+    else if (mode === 'jojo') activeGame = new window.JojoFighterGame(mainCanvas, overlayUi, callbacks);
     else activeGame = new window.ArcadeHubGame(mainCanvas, overlayUi, callbacks);
 
     activeGame.attachInput();
