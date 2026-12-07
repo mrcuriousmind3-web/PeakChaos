@@ -1,12 +1,12 @@
-# PeakChaos v2.1
+# PeakChaos v2.2
 
-**PeakChaos** is a multi-mode Android arcade & puzzle game built 100% on GitHub (zero local build files required):
+**PeakChaos** is an Android game hub built 100% on GitHub (zero local build files required), featuring **50 genuinely distinct full games** (zero cloned modes or reskins):
 
 1. **The Cauldron Climb (Main Game — Getting Over It Alternative)**: 120m vertical mountain climb across 5 biomes with 8-substep sledgehammer physics.
 2. **Bus + Water Sort + Screw (3-in-1 Unified Mashup)**: Unscrew plates to unlock gates & tubes, sort 4-layer colored liquid tubes, and drive/launch color-matched buses.
-3. **2, 3 & 4 Player Multi-Touch Party Arena**: Simultaneous same-screen multiplayer (with toggleable AI Bots) across 6 party mini-games.
+3. **2, 3 & 4 Player Multi-Touch Party Arena**: Simultaneous same-screen multiplayer (with toggleable AI Bots) across 6 party games.
 4. **Online Chess Arena**: Full legal chess (castling, en passant, promotion, clocks) with live WSS online rooms, quick matchmaking, 3 AI levels, and local 2P.
-5. **300 Modern Arcade Games**: 30 distinct modern engines × 10 variants = 300 playable titles with search, category filters, randomizer, and per-game high scores.
+5. **46 Unique Full Arcade Games**: Sudoku 9x9, Wordle, Battleship AI, Checkers AI, Flow Pipe Connect, Tower Defense, Pac-Maze, Pinball, Drift Racer, 8-Ball Pool, Nonogram, Simon Memory, Math Blitz, Snakes & Ladders, Tri-Peaks Solitaire, Missile Command, Block Drop, 2048, Snake, Arkanoid, Space Shooter, Geometry Dash, Match-3, Minesweeper, Flappy Jet, Bubble Pop, Tower Stack, 15-Slide, Connect-4 AI, Mini-Golf, Stroop Brain, Air Hockey, Frogger Crossy, Asteroids 360, Space Invaders, Orb Slicer, Knife Hit, Rhythm Tiles, Color Switch, Lights Out, Memory Pairs, Othello Reversi, Plinko, Sokoban, Blackjack 21, and Whack-a-Bot.
 
 ## Downloads & Website
 
