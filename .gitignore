@@ -1,0 +1,9 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+.DS_Store
