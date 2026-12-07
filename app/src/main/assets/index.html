@@ -9,9 +9,7 @@
 <body>
   <div id="app">
     <header id="game-hud" class="hidden">
-      <button id="btn-back-hub" class="hud-btn" aria-label="Menu">
-        <span>&#9776;</span>
-      </button>
+      <button id="btn-back-hub" class="hud-btn" aria-label="Menu"><span>&#9776;</span></button>
       <div id="hud-center">
         <span id="hud-title">PEAK CHAOS</span>
         <span id="hud-sub">0.0m</span>
@@ -25,27 +23,19 @@
     <main id="hub-screen">
       <canvas id="hub-bg-canvas"></canvas>
       <div class="hub-content">
-        <div class="brand-badge">57 FULL GAMES &bull; 2–4P PARTY &bull; OFFLINE STAND ACTION</div>
+        <div class="brand-badge">57 GAMES &bull; PNG ART &bull; 4 OST TRACKS &bull; ONLINE JJBA</div>
         <h1 class="brand-title">PEAK<span>CHAOS</span></h1>
-        <p class="brand-sub">12 Modern 2–4P Party Games, Bizarre Heritage Stand Action, The Cauldron Climb, Bus-Water-Screw Mashup, Online Chess &amp; 46 Arcade Vault Games.</p>
+        <p class="brand-sub">12 Modern 2–4P Party Games, Bizarre Heritage (Story, Arcade &amp; Online), Cauldron Climb, Bus-Water-Screw Mashup, Online Chess &amp; 46 Arcade Games.</p>
 
         <div class="stats-strip">
-          <div class="stat-pill">
-            <small>BEST CLIMB</small>
-            <strong id="stat-best-height">0m</strong>
-          </div>
-          <div class="stat-pill">
-            <small>MASHUP LVL</small>
-            <strong id="stat-mashup-lvl">1</strong>
-          </div>
-          <div class="stat-pill">
-            <small>PARTY WINS</small>
-            <strong id="stat-party-wins">0</strong>
-          </div>
+          <div class="stat-pill"><small>BEST CLIMB</small><strong id="stat-best-height">0m</strong></div>
+          <div class="stat-pill"><small>MASHUP LVL</small><strong id="stat-mashup-lvl">1</strong></div>
+          <div class="stat-pill"><small>PARTY WINS</small><strong id="stat-party-wins">0</strong></div>
         </div>
 
         <div class="mode-cards">
           <button class="mode-card party" data-mode="party">
+            <img class="card-art" src="media/card_party.png" alt="" />
             <div class="card-tag">12 GAMES &bull; 2P / 3P / 4P + CUP TOURNAMENT</div>
             <div class="card-row">
               <div class="card-icon">&#127918;</div>
@@ -57,7 +47,21 @@
             </div>
           </button>
 
+          <button class="mode-card" data-mode="jojo" style="border-color:rgba(168,85,247,0.55);background:linear-gradient(155deg,rgba(168,85,247,0.22),rgba(15,23,42,0.95));">
+            <img class="card-art" src="media/card_jojo.png" alt="" />
+            <div class="card-tag" style="color:#f59e0b;">PS1 STAND ACTION &bull; STORY, ARCADE &amp; LIVE ONLINE</div>
+            <div class="card-row">
+              <div class="card-icon">&#9889;</div>
+              <div class="card-info">
+                <h2>Bizarre Heritage: Stand Action</h2>
+                <p>PNG fighter portraits &amp; stages, Stand ON/OFF, Guard Crash, Time Stop Cut-Ins &amp; Online 1v1 Versus!</p>
+              </div>
+              <div class="card-arrow">&#9654;</div>
+            </div>
+          </button>
+
           <button class="mode-card featured" data-mode="climb">
+            <img class="card-art" src="media/card_climb.png" alt="" />
             <div class="card-tag">MAIN GAME &bull; GETTING OVER IT ALTERNATIVE</div>
             <div class="card-row">
               <div class="card-icon">&#9935;</div>
@@ -70,6 +74,7 @@
           </button>
 
           <button class="mode-card mashup" data-mode="mashup">
+            <img class="card-art" src="media/card_mashup.png" alt="" />
             <div class="card-tag">3-IN-1 UNIFIED PUZZLE</div>
             <div class="card-row">
               <div class="card-icon">&#128652;</div>
@@ -81,19 +86,8 @@
             </div>
           </button>
 
-          <button class="mode-card" data-mode="jojo" style="border-color:rgba(168,85,247,0.55);background:linear-gradient(155deg,rgba(168,85,247,0.22),rgba(15,23,42,0.95));">
-            <div class="card-tag" style="color:#f59e0b;">PS1 STAND ACTION &bull; OFFLINE &bull; SUPER STORY &amp; ARCADE ONLY</div>
-            <div class="card-row">
-              <div class="card-icon">&#9889;</div>
-              <div class="card-info">
-                <h2>Bizarre Heritage: Stand Action</h2>
-                <p>Articulated Stand fighters, Stand ON/OFF, Guard Crash &amp; Time Stop Super Cut-Ins across Super Story &amp; Arcade Mode.</p>
-              </div>
-              <div class="card-arrow">&#9654;</div>
-            </div>
-          </button>
-
           <button class="mode-card chess" data-mode="chess">
+            <img class="card-art" src="media/card_chess.png" alt="" />
             <div class="card-tag">LIVE ONLINE &bull; SMART AI &bull; 2P PASS &amp; PLAY</div>
             <div class="card-row">
               <div class="card-icon">&#9819;</div>
@@ -106,12 +100,13 @@
           </button>
 
           <button class="mode-card arcade300" data-mode="arcade">
+            <img class="card-art" src="media/card_vault.png" alt="" />
             <div class="card-tag">46 UNIQUE FULL GAMES &bull; ZERO CLONES</div>
             <div class="card-row">
               <div class="card-icon">&#128377;</div>
               <div class="card-info">
                 <h2>Full Arcade Vault (46 Games)</h2>
-                <p>Sudoku, Wordle, Battleship, Checkers, Tower Defense, Pac-Maze, Pinball, Drift Racer, 8-Ball Pool, Nonogram, Flow &amp; 35 more.</p>
+                <p>Sudoku, Wordle, Battleship, Checkers, Tower Defense, Pac-Maze, Pinball, Drift Racer, 8-Ball Pool, Nonogram &amp; 36 more.</p>
               </div>
               <div class="card-arrow">&#9654;</div>
             </div>
@@ -119,7 +114,7 @@
         </div>
 
         <div class="hub-footer">
-          <button id="btn-open-settings" class="ghost-btn">&#9881; Controls &amp; Settings</button>
+          <button id="btn-open-settings" class="ghost-btn">&#9881; Controls &amp; Music</button>
           <button id="btn-open-guide" class="ghost-btn">&#10067; How to Play</button>
         </div>
       </div>
@@ -132,72 +127,27 @@
 
     <div id="modal-settings" class="modal hidden">
       <div class="modal-card">
-        <div class="modal-head">
-          <h3>Controls &amp; Settings</h3>
-          <button class="close-modal" data-close="modal-settings">&times;</button>
-        </div>
-        <div class="setting-row">
-          <div>
-            <strong>Sound Effects</strong>
-            <small>Procedural synth clanks, horns &amp; splashes</small>
-          </div>
-          <input type="checkbox" id="opt-sound" checked />
-        </div>
-        <div class="setting-row">
-          <div>
-            <strong>Arcade Synth Music</strong>
-            <small>Background chiptune beat loop</small>
-          </div>
-          <input type="checkbox" id="opt-bgm" />
-        </div>
-        <div class="setting-row">
-          <div>
-            <strong>Haptic Vibration</strong>
-            <small>Android vibration on impacts &amp; pops</small>
-          </div>
-          <input type="checkbox" id="opt-haptics" checked />
-        </div>
-        <div class="setting-row">
-          <div>
-            <strong>Climb Control Style</strong>
-            <small>Virtual Stick (drag anywhere) or Direct Aim</small>
-          </div>
-          <select id="opt-control">
-            <option value="stick">Virtual Stick</option>
-            <option value="direct">Direct Toward Finger</option>
-          </select>
-        </div>
-        <div class="setting-row">
-          <div>
-            <strong>Hammer Sensitivity</strong>
-            <small>Response speed of swing</small>
-          </div>
-          <input type="range" id="opt-sens" min="6" max="20" value="12" />
-        </div>
-        <div class="setting-row">
-          <div>
-            <strong>Chaos Mutators (Climb)</strong>
-            <small>Falling screws &amp; honking hazards</small>
-          </div>
-          <input type="checkbox" id="opt-chaos" />
-        </div>
+        <div class="modal-head"><h3>Controls &amp; Settings</h3><button class="close-modal" data-close="modal-settings">&times;</button></div>
+        <div class="setting-row"><div><strong>Sound Effects</strong><small>Clanks, horns, punches &amp; splashes</small></div><input type="checkbox" id="opt-sound" checked /></div>
+        <div class="setting-row"><div><strong>Background Music (OST)</strong><small>4 stereo WAV tracks per game mode</small></div><input type="checkbox" id="opt-bgm" checked /></div>
+        <div class="setting-row"><div><strong>Haptic Vibration</strong><small>Android vibration on impacts &amp; pops</small></div><input type="checkbox" id="opt-haptics" checked /></div>
+        <div class="setting-row"><div><strong>Climb Control Style</strong><small>Virtual Stick or Direct Aim</small></div><select id="opt-control"><option value="stick">Virtual Stick</option><option value="direct">Direct Toward Finger</option></select></div>
+        <div class="setting-row"><div><strong>Hammer Sensitivity</strong><small>Response speed of swing</small></div><input type="range" id="opt-sens" min="6" max="20" value="12" /></div>
+        <div class="setting-row"><div><strong>Chaos Mutators (Climb)</strong><small>Falling screws &amp; honking hazards</small></div><input type="checkbox" id="opt-chaos" /></div>
         <button id="btn-reset-save" class="danger-btn">Reset Saved Progress</button>
       </div>
     </div>
 
     <div id="modal-guide" class="modal hidden">
       <div class="modal-card">
-        <div class="modal-head">
-          <h3>How to Play PeakChaos</h3>
-          <button class="close-modal" data-close="modal-guide">&times;</button>
-        </div>
+        <div class="modal-head"><h3>How to Play PeakChaos</h3><button class="close-modal" data-close="modal-guide">&times;</button></div>
         <div class="guide-list">
-          <p><strong>&#127918; 2–4 Player Party:</strong> Play 12 modern multiplayer games or a 4-Game Cup Tournament on one screen (with AI Bots for empty seats).</p>
+          <p><strong>&#127918; 2–4 Player Party:</strong> Play 12 modern multiplayer games or a 4-Game Cup Tournament on one screen (with AI Bots).</p>
+          <p><strong>&#9889; Bizarre Heritage (JJBA):</strong> Super Story (8 chapters), Arcade Mode, and Live Online 1v1 Versus with Stand ON/OFF &amp; Super Cut-Ins!</p>
           <p><strong>&#9935; The Cauldron Climb:</strong> Drag anywhere to swing your hammer, hook ledges, and climb to 120m.</p>
           <p><strong>&#128652; Bus + Water + Screw Mashup:</strong> Unscrew plates, pour 4-layer pure color water tubes, and drive matching buses.</p>
-          <p><strong>&#9889; Bizarre Heritage (Stand Action):</strong> Offline PS1-style fighting with Super Story &amp; Arcade Mode only. Use D-Pad + L / H / STAND / SUPER!</p>
           <p><strong>&#9819; Online Chess:</strong> Create or join a room code, tap Quick Match, or play vs AI / local 2P.</p>
-          <p><strong>&#128377; Full Arcade Vault:</strong> 46 completely distinct standalone games with zero cloned modes.</p>
+          <p><strong>&#128377; Full Arcade Vault:</strong> 46 completely distinct standalone games.</p>
         </div>
       </div>
     </div>

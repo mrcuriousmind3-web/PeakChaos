@@ -8,6 +8,7 @@ on:
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
       - 'gradle.properties'
+      - '.github/scripts/**'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
@@ -20,6 +21,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Generate High-Res PNG Artwork & Stereo WAV Soundtracks
+        run: |
+          python3 -m pip install --quiet pillow numpy
+          python3 .github/scripts/gen_assets.py
+          ls -lh app/src/main/assets/media/
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -62,10 +69,8 @@ jobs:
             exit 1
           fi
 
-          # 1. Zipalign BEFORE apksigner (required for Android 11+ resources.arsc alignment)
           "$BUILD_TOOLS/zipalign" -p -f -v 4 "$UNSIGNED_APK" "$ALIGNED_APK"
 
-          # 2. Load persistent keystore from secrets or generate a valid RSA-2048 release keystore
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > release.keystore
             STORE_PASS="$KEYSTORE_PASS"
@@ -87,7 +92,6 @@ jobs:
               -dname "CN=PeakChaos, OU=Mobile, O=MrPickle, L=Net, ST=Net, C=US"
           fi
 
-          # 3. Sign with apksigner enabling v1, v2, and v3 schemes (fixes Play Protect pass -> App not installed)
           "$BUILD_TOOLS/apksigner" sign \
             --ks release.keystore \
             --ks-key-alias "$ALIAS" \
@@ -99,9 +103,8 @@ jobs:
             --out "$SIGNED_APK" \
             "$ALIGNED_APK"
 
-          # 4. Strict verification
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$SIGNED_APK"
-          "$BUILD_TOOLS/aapt2" dump badging "$SIGNED_APK" | head -n 20
+          ls -lh "$SIGNED_APK"
 
       - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v4
@@ -116,4 +119,4 @@ jobs:
           TAG="v1.0.${{ github.run_number }}"
           gh release create "$TAG" PeakChaos-signed.apk \
             --title "PeakChaos $TAG" \
-            --notes "Signed universal Android APK (zipaligned + apksigner v1/v2/v3 verified). Uninstall any earlier unsigned/mismatched test build before installing."
+            --notes "PeakChaos v4.0.0 — Signed universal APK with high-res PNG portraits & stages, 4 stereo WAV soundtracks, UI animations, and Online JJBA Stand Versus."
